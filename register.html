@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=V, initial-scale=1.0">
+    <title>Register</title>
+</head>
+
+<body>
+        <h2>Register Page</h2>
+
+       <form id="registerForm">
+        <input type="text" id="username" placeholder="Username" required><br><br>
+        <input type="password" id="password" placeholder="Password" required><br><br>
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="Register.html">Login</a>
+    </p>
+
+</body>
+
+<script>
+    // Lets just make sure that register form does everything/anything automatic
+    document.getElementById("registerForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+//Protect user name so that new users dont use the same username to register
+//User object to get users object OR everything
+let users = JSON.parse(localStorage.getItem("users")) || []
+
+//check if username already exists
+if(users.find(u=> u.username===username)){ //anonymous / lambda function
+    alert("Username already Exists!")
+    return
+}
+users.push({username, password});
+localStorage.setItem("users", JSON.stringify(users));
+alert("Registration Successfull, you can now login")
+window.location.href="login.html"
+
+
+    });
+</script>
+</html>
